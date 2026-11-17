@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+pretty_midi
+numpy
+python-multipart

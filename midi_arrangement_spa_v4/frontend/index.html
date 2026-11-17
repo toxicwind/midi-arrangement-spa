@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>MIDI Arrangement Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <header>
+        <h1>MIDI Arrangement Analyzer</h1>
+        <p>Drop multiple .mid/.midi files and get an arrangement‑level JSON summary for your LLM.</p>
+    </header>
+
+    <main>
+        <section id="upload-panel">
+            <label for="midiFiles" class="file-label">
+                <span>Select one or more MIDI files</span>
+                <input type="file" id="midiFiles" multiple accept=".mid,.midi" />
+            </label>
+            <button id="analyzeBtn">Analyze</button>
+            <p id="status" class="status"></p>
+        </section>
+
+        <section id="summary-section" class="card hidden">
+            <h2>Project Summary</h2>
+            <div id="summary"></div>
+        </section>
+
+        <section id="tracks-section" class="card hidden">
+            <h2>Tracks</h2>
+            <table id="tracksTable"></table>
+        </section>
+
+        <section id="bars-section" class="card hidden">
+            <h2>Bars (first 64)</h2>
+            <div class="scroll-x">
+                <table id="barsTable"></table>
+            </div>
+        </section>
+
+        <section id="snippet-section" class="card hidden">
+            <h2>LLM‑ready JSON snippet</h2>
+            <p>This block is valid JSON inside a fenced code block. Paste it straight into your model prompt.</p>
+            <div class="snippet-header">
+                <code>```json</code>
+                <button id="copySnippetBtn">Copy snippet</button>
+                <code>```</code>
+            </div>
+            <pre id="snippetPre"><code id="snippetCode"></code></pre>
+            <p id="copyStatus" class="status"></p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

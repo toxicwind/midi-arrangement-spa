@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIDI Arrangement Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>MIDI Arrangement Analyzer</h1>
+        <p>Upload multiple MIDI layers, inspect the arrangement, and generate an LLM‑ready JSON snippet.</p>
+    </header>
+
+    <main class="app-main">
+        <section class="panel upload-panel">
+            <h2>1. Upload MIDI layers</h2>
+            <p>Drag &amp; drop your sub, mid‑bass, drums, chords, leads, etc. then click <strong>Analyze</strong>.</p>
+
+            <div id="drop-zone" class="drop-zone">
+                <p><strong>Drop .mid / .midi files here</strong><br>or click to browse</p>
+                <input id="file-input" type="file" multiple accept=".mid,.midi">
+            </div>
+
+            <div id="selected-files" class="selected-files"></div>
+
+            <button id="analyze-btn" class="primary-btn" disabled>Analyze arrangement</button>
+            <div id="status" class="status"></div>
+        </section>
+
+        <section id="results-section" class="panel results-panel hidden">
+            <h2>2. Results</h2>
+
+            <div id="global-summary" class="global-summary"></div>
+
+            <div class="results-grid">
+                <section>
+                    <h3>Track roles</h3>
+                    <table id="tracks-table" class="data-table"></table>
+                </section>
+
+                <section>
+                    <h3>Role coverage</h3>
+                    <table id="roles-table" class="data-table"></table>
+                </section>
+            </div>
+
+            <section class="hints-section">
+                <h3>Arrangement hints</h3>
+                <div id="hints-content"></div>
+            </section>
+
+            <section class="bars-section">
+                <h3>Bar activity map</h3>
+                <div class="bar-filters">
+                    <label><input type="checkbox" id="filter-hollow" checked> Highlight hollow bars</label>
+                    <label><input type="checkbox" id="filter-full" checked> Highlight full bars</label>
+                    <label><input type="checkbox" id="filter-breakdown" checked> Highlight breakdown bars</label>
+                </div>
+                <table id="bars-table" class="data-table bars-table"></table>
+            </section>
+
+            <section class="snippet-section">
+                <h3>3. LLM‑ready JSON snippet</h3>
+                <p>
+                    Copy this fenced <code>json</code> block into ChatGPT or any LLM to give it a high‑level view
+                    of your arrangement. The snippet is safe to paste as‑is.
+                </p>
+                <div class="snippet-actions">
+                    <button id="copy-snippet-btn" class="secondary-btn">Copy fenced snippet</button>
+                    <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+                </div>
+                <pre id="snippet-block" class="snippet-block"><code></code></pre>
+            </section>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>From <code>backend/</code> run <code>uvicorn app:app --reload</code> and open <code>http://localhost:8000/</code>.</p>
+    </footer>
+
+    <script type="module" src="/static/app.js"></script>
+</body>
+</html>

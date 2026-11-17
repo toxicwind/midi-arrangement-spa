@@ -1,0 +1,13 @@
+name: midi-arrangement-spa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - fastapi>=0.115
+  - uvicorn>=0.30
+  - numpy>=1.26
+  - pip:
+      - pretty_midi>=0.2.10
+      - muspy>=0.6.0
+      - python-multipart>=0.0.9
